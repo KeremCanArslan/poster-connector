@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "poster-connector",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  // Keeps client metadata fetches off private routes. The OAuth library requires it.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "vars": {
+    // The address people paste into their assistant, without a path. .dev.vars overrides it locally.
+    "PUBLIC_URL": "https://poster-connector.example.workers.dev"
+  },
+  "rules": [{ "type": "Data", "globs": ["**/*.woff2"], "fallthrough": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "poster-connector", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "durable_objects": { "bindings": [{ "name": "RENDER_JOB", "class_name": "RenderJob" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RenderJob"] }],
+  "ratelimits": [
+    { "name": "SIGN_IN_LIMIT", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "MCP_LIMIT", "namespace_id": "4102", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "poster-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A remote MCP connector for ChatGPT, Claude and Grok that typesets event posters",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fontkit": "^3.1.1",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "predev": "node -e \"fs.existsSync('.dev.vars') || fs.copyFileSync('.dev.vars.example', '.dev.vars')\" && npm run build && wrangler d1 migrations apply DB --local",
+    "dev": "wrangler dev --port 8787",
+    "build": "vite build",
+    "types": "wrangler types --env-file .dev.vars.example && tsc && tsc -p view && tsc -p test",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "vitest run",
+    "check": "npm run types && npm run lint && npm run build && npm test",
+    "fonts": "node scripts/build-fonts.mjs"
+  }
+}

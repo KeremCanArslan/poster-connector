@@ -1,0 +1,216 @@
+:root {
+  color-scheme: light dark;
+  --text: var(--color-text-primary, light-dark(#000, #fff));
+  --soft: var(--color-text-secondary, light-dark(#555, #b8b8b8));
+  --ground: var(--color-background-primary, light-dark(#fff, #1f1f1f));
+  --line: var(--color-border-primary, light-dark(#c4c4c4, #555));
+  --radius: var(--border-radius-md, 6px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 var(--font-text-md-size, 1rem) / 1.45 var(--font-sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: var(--font-heading-sm-size, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.progress {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+}
+
+.progress li + li {
+  margin-top: 0.25rem;
+}
+
+.progress .state {
+  color: var(--soft);
+}
+
+.progress li::before,
+.progress li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--line);
+}
+
+.progress li::after {
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease-out;
+}
+
+.progress .finished::after {
+  transform: none;
+}
+
+.progress .rendering::after {
+  transform: scaleX(0.5);
+  animation: rendering 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes rendering {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(0.8);
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.download-status:empty {
+  display: none;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+label {
+  position: relative;
+  cursor: pointer;
+}
+
+label input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+label span {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--soft);
+}
+
+label:hover span {
+  color: var(--text);
+}
+
+label input:checked + span {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--ground);
+  font: inherit;
+  font-weight: var(--font-weight-medium, 500);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible,
+label input:focus-visible + span {
+  outline: 2px solid var(--color-ring-primary, var(--text));
+  outline-offset: 2px;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+}
+
+.expired {
+  padding: 2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.expired button {
+  margin-top: 1rem;
+}
+
+.expired button + p:not(:empty) {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress li::after {
+    transition: none;
+  }
+
+  .progress .rendering::after {
+    animation: none;
+  }
+}

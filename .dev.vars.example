@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars. "npm run dev" does it for you the first time.
+PUBLIC_URL="http://localhost:8787"
+
+# Signs file links and the account cookie. At least 32 characters: openssl rand -base64 32
+SIGNING_SECRET="local-only-not-a-secret-0123456789abcdef"
+
+# Payments are off unless both are set. Test keys come from the Stripe dashboard,
+# the webhook secret from: stripe listen --forward-to localhost:8787/stripe/webhook
+STRIPE_SECRET_KEY=""
+STRIPE_WEBHOOK_SECRET=""
